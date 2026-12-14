@@ -220,10 +220,8 @@ const PE = (window.PE = {});
   // ---------- live Claude (sample capability) ----------
   PE.initAI = async () => {
     try {
-      if (window.claude && typeof window.claude.use === "function") {
-        const s = await window.claude.use("sample");
-        if (s) { PE.state.sample = s; $("#ai-status").classList.add("on"); $("#ai-status span").textContent = "Live Claude"; return; }
-      }
+      const s = await PeakAI.connect(); // src/shared/ai.js
+      if (s) { PE.state.sample = s; $("#ai-status").classList.add("on"); $("#ai-status span").textContent = PeakAI.label; return; }
     } catch (_) {}
     $("#ai-status span").textContent = "AI simulated";
   };
