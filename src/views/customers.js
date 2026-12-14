@@ -6,12 +6,13 @@
 
   // ======================= CUSTOMERS =======================
   const FILTERS = [["all", "All"], ["live", "On supply"], ["onboarding", "Onboarding"], ["leaving", "Leaving"], ["arrears", "Arrears"], ["psr", "PSR"], ["prepay", "Prepay"], ["unnamed", "Unnamed"], ["ev", "EV"], ["hp", "Heat pump"]];
-  let cf = { q: "", f: "all" }, tab = "usage", hhDay = null;
+  let cf = { q: "", f: "all", psr: false }, tab = "usage", hhDay = null;
   PE.chats = {};
   const statusOf = a => a.unnamed && a.status === "live" ? "unnamed" : a.status;
   function match(a) {
     const q = cf.q.trim().toLowerCase();
     if (q && !(a.name.toLowerCase().includes(q) || a.c.id.toLowerCase().includes(q) || a.c.postcode.toLowerCase().includes(q))) return false;
+    if (cf.psr && !a.psr.length) return false;
     switch (cf.f) {
       case "live": return a.status === "live"; case "onboarding": return a.status === "onboarding" || a.status === "pending";
       case "leaving": return a.status === "leaving" || a.status === "final"; case "arrears": return a.arrearsSince != null;
@@ -29,9 +30,10 @@
     mount(el) {
       if (PE.state.sel == null) PE.state.sel = pickDefault();
       el.innerHTML = `<div class="view"><div class="vhead"><div><h1>Customers</h1><p>Every account has its own Customer Agent with lifetime memory. Open any customer to see their half-hourly usage, bills, journey timeline, what their agent remembers, and talk to the agent yourself.</p></div></div>
-        <div class="cust"><div class="clist"><input id="cu-q" type="search" placeholder="Search name, account or postcode" aria-label="Search customers" value="${esc(cf.q)}"><div class="fchips" id="cu-f">${FILTERS.map(([k, l]) => `<button data-f="${k}" aria-pressed="${cf.f === k}">${l}</button>`).join("")}</div><div class="crows" id="cu-list"></div></div>
+        <div class="cust"><div class="clist"><input id="cu-q" type="search" placeholder="Search name, account or postcode" aria-label="Search customers" value="${esc(cf.q)}"><div class="fchips" id="cu-psr"><button aria-pressed="${cf.psr}" title="Show only customers on the Priority Services Register">PSR only</button></div><div class="fchips" id="cu-f">${FILTERS.map(([k, l]) => `<button data-f="${k}" aria-pressed="${cf.f === k}">${l}</button>`).join("")}</div><div class="crows" id="cu-list"></div></div>
         <div class="c360" id="cu-360"></div></div></div>`;
       $("#cu-q").oninput = e => { cf.q = e.target.value; this.list(true); };
+      $("#cu-psr button").onclick = e => { cf.psr = !cf.psr; e.currentTarget.setAttribute("aria-pressed", cf.psr); this.list(true); };
       $("#cu-f").onclick = e => { const b = e.target.closest("button"); if (!b) return; cf.f = b.dataset.f; $$("#cu-f button").forEach(x => x.setAttribute("aria-pressed", x === b)); this.list(true); };
       $("#cu-list").onclick = e => { const r = e.target.closest("[data-i]"); if (r) { PE.state.sel = +r.dataset.i; hhDay = null; this.list(true); this.render360(); } };
       this.list(true); this.render360();

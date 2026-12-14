@@ -1,0 +1,21 @@
+{
+  "status": "built",
+  "blocking_condition": "",
+  "tasks_done": 2,
+  "tasks_total": 2,
+  "checks": [
+    {
+      "command": "npm run lint",
+      "passed": true
+    },
+    {
+      "command": "npm test",
+      "passed": true
+    },
+    {
+      "command": "npm run test:smoke",
+      "passed": true
+    }
+  ],
+  "notes": "Changed src/views/customers.js (cf.psr, check in match(), #cu-psr toggle) and added tests/smoke/customers.spec.js. The new @smoke test covers IO-1 to IO-5. After the quick review I re-ran all three checks: lint ok, 15 unit tests pass with the snapshot unchanged, 22 smoke tests pass.\n\nReview: 4 findings. 3 patched, all in the test: a possibly stale first count (medium), the zero-rows case (low), and navigating by the rail instead of PE.setView (low). 1 rejected as maybe-false: the extra row above .crows may push the bottom of the list past the viewport (max-height was sized without it). Fixing that needs src/styles/app.css, outside the Code Map. Follow-up review not recommended.\n\nThe toggle sits on its own row under the search box, not on the same line: .clist is a grid, and changing that also needs app.css.\n\nbaseline_revision 89322c0 is not in the shallow clone, so the review diffed against HEAD (01820928, which only adds the spec). The guard blocked temp diff files, so the reviewer read git diff directly.\n\nThe plan is set to built with an Auto Run Result. Nothing is committed: the guard blocks git commit, so the workflow must commit."
+}

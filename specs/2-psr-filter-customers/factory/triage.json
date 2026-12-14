@@ -1,0 +1,11 @@
+{
+  "decision": "go",
+  "type": "feature",
+  "size": "S",
+  "risk": "low",
+  "slug": "psr-filter-customers",
+  "summary": "Add a \"PSR only\" toggle to the Customers list controls in src/views/customers.js. Off by default; when on, only customers with at least one PSR need are listed and the displayed count reflects the filtered set. Turning it off shows everyone, and it combines with the existing search. Assumption: the toggle is a checkbox or chip beside the search input, using existing theme tokens, with a smoke test tagged @smoke.",
+  "questions": [],
+  "duplicate_of": null,
+  "reject_reason": ""
+}
