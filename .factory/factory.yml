@@ -1,30 +1,37 @@
 # Software factory config for this repo. The factory reads only this file to learn how to work here.
-# Schema: software-factory/factory/schemas/factory.schema.json (Phase 1).
+# Schema: software-factory/factory/schemas/factory.schema.json
 version: 1
 app: peak-energy-ops
 stack: static-web
 
 commands:
   install: npm ci
+  setup: npx playwright install --with-deps chromium
   lint: npm run lint
   unit: npm test
   e2e_smoke: npm run test:smoke
-  e2e_smoke_view: npm run build && npm run build:preview && npx playwright test --trace off --grep "@smoke view {view} "
   build: npm run build
+  build_preview: npm run build:preview
   preview: npm run preview
+
+# Extra command prefixes agents may run, beyond the commands above (the guard hook enforces this list).
+bash_allow:
+  - npx vitest run
+  - npx playwright test
+  - node scripts/build.mjs
+  - node scripts/lint.mjs
 
 paths:
   source: [src/**]
   tests: [tests/**]
-  # Agents may read these but never write them (enforced by the protected-paths hook and by lint).
+  # Agents may read these but never write them (enforced by the guard hook, the scope fence and lint).
   protected:
     - src/vendor/**        # PeakSim: compiled bundle, no source in this repo
     - baseline/**          # the original artifact, kept for comparison
-    - .github/**
-    - .factory/**
-    - CLAUDE.md
+    - package.json         # dependency changes need a person
+    - package-lock.json
 
-# Which checks QA runs, by what a change touches. First match wins; anything else runs everything.
+# Which checks QA runs, by what a change touches (used from Phase 2). Anything else runs everything.
 qa_tiers:
   - when: [src/views/**]
     run: [lint, unit, e2e_smoke_view]
@@ -33,7 +40,7 @@ qa_tiers:
   - when: [tests/**]
     run: [lint, unit, e2e_smoke]
 
-# Maps view files to the rail views they render, so e2e_smoke_view knows what to run.
+# Which rail views each view file renders, so QA can run one view's smoke test.
 views:
   src/views/ops.js: [mission, runs, desk]
   src/views/customers.js: [customers, journeys, agents, arch]
@@ -48,9 +55,11 @@ gates:
   spec_approvers: [davidwing-alt]
   code_owners: [davidwing-alt]
 
-models:            # pinned model IDs, set in Phase 1 and reviewed each factory release
-  default: TBD
-  build: TBD
+build:
+  engine: bmad             # bmad: BMAD bmad-build-auto on the approved plan · plain: Claude Code on the same plan
 
-# Placeholders until the budget question in the design spec is answered.
+# Model IDs are pinned in repository variables FACTORY_MODEL_DEFAULT (triage, analysis, spec, PR) and
+# FACTORY_MODEL_BUILD (build), so a model change is a deliberate settings change, reviewed per release.
+
+# Placeholders until the budget question in the design spec is answered (enforced from Phase 3).
 limits: { feature_budget_usd: 15, monthly_budget_usd: 150, build_max_turns: 80 }
