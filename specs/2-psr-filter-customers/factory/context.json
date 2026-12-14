@@ -1,0 +1,99 @@
+{
+  "summary": "The Customers list lives in src/views/customers.js (`PE.views.customers`, with `match()`, `list()`, and a `cf` state of {q, f}). Search is `cf.q`. A single-select chip row (`FILTERS`, #cu-f) already has a \"PSR\" chip. It is mutually exclusive with the other chips (e.g. Arrears), so it cannot be combined with them. The \"PSR only\" request is best met by a separate boolean (e.g. `cf.psr`) with its own toggle beside the search input. It would be ANDed in `match()` so it works with search and the chips. `list()` already prints the count as \"N match\", computed from the filtered rows, so the count follows automatically. Decide whether to keep or remove the existing PSR chip; keeping it is the lowest-risk option. Add a smoke test tagged @smoke. No new files are needed.",
+  "files": [
+    {
+      "path": "src/views/customers.js",
+      "role": "change",
+      "reason": "Add a cf.psr boolean, a toggle in mount() markup next to #cu-q, a handler, and an AND clause in match(). list() already reports the count.",
+      "symbols": [
+        "cf",
+        "match",
+        "PE.views.customers.mount",
+        "PE.views.customers.list",
+        "FILTERS"
+      ]
+    },
+    {
+      "path": "src/styles/app.css",
+      "role": "change",
+      "reason": "Only if the toggle needs a small style. It can reuse the .fchips button / aria-pressed styles (lines 191-193) or .toggle (260). Use theme tokens only.",
+      "symbols": [
+        ".fchips",
+        ".toggle"
+      ]
+    },
+    {
+      "path": "tests/smoke/customers.spec.js",
+      "role": "create",
+      "reason": "New @smoke test: toggle on shows only PSR customers and the count drops, search combines with it, toggle off restores the full list.",
+      "symbols": []
+    },
+    {
+      "path": "tests/smoke/fixtures.js",
+      "role": "read",
+      "reason": "Provides openView and the error-failing page fixture for the new test.",
+      "symbols": [
+        "openView",
+        "test",
+        "expect"
+      ]
+    },
+    {
+      "path": "tests/smoke/views.spec.js",
+      "role": "read",
+      "reason": "Existing @smoke view test for customers and the test style. No change is needed because no new view is added.",
+      "symbols": [
+        "VIEWS"
+      ]
+    },
+    {
+      "path": "src/views/business.js",
+      "role": "read",
+      "reason": "The b-accounts view has the same search plus chip pattern (#ba-q, #ba-f). It is out of scope, but it is the reference and must not be changed.",
+      "symbols": [
+        "af"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/smoke/views.spec.js",
+      "covers": "Customers view loads from #customers, renders, the clock runs, and there are no console or page errors.",
+      "command": "npx playwright test --grep \"@smoke view customers \""
+    },
+    {
+      "path": "tests/smoke/ai.spec.js",
+      "covers": "The Customers chat tab (AI via PE.ask and the stub). Guards against breaking the customers view mount.",
+      "command": "npx playwright test tests/smoke/ai.spec.js"
+    },
+    {
+      "path": "tests/unit/sim.test.js",
+      "covers": "Seeded simulation snapshot. It should be unaffected by a view-only change.",
+      "command": "npm test"
+    },
+    {
+      "path": "tests/unit/build.test.js",
+      "covers": "The build inlines everything into a single self-contained file.",
+      "command": "npm test"
+    }
+  ],
+  "conventions": [
+    "Match the surrounding code: 2-space indent, double quotes, arrow functions, template-literal HTML (see the mount() markup in customers.js:31-33).",
+    "Wire handlers with `$`/`$$` and the oninput/onclick style, then call `this.list(true)` after changing state (customers.js:34-35). Toggle buttons use `aria-pressed`.",
+    "Filter state is the module-level `cf` object, and `match(a)` is the one filtering predicate (customers.js:9-22). Put the PSR rule there and use `a.psr.length > 0`, as the existing \"psr\" case does.",
+    "Escape every dynamic value with `esc()`. Use `num()` for counts.",
+    "Styling: use the :root theme tokens only, with no new hard-coded colours. Reuse `.fchips button` or `.toggle` (app.css:191-193, 260-262).",
+    "The filter must be off by default and fully reversible. UK English copy.",
+    "New UI behaviour gets a test tagged `@smoke`, using `openView` from tests/smoke/fixtures.js. No real model calls and no Math.random or wall-clock use in tests.",
+    "Do not touch src/vendor, baseline, .github, .factory, package.json or CLAUDE.md. No new views are added, so `RAILS` and factory.yml `views:` are unchanged."
+  ],
+  "risks": [
+    "The existing \"PSR\" chip in FILTERS sets `cf.f`. Two PSR controls with different semantics could confuse operators or conflict. Consider whether to remove or keep the chip, and make sure the two interact sensibly (the AND is harmless).",
+    "match()'s default branch (the \"all\" chip) hides `pending` accounts, so with the toggle off the list must be unchanged from today. Apply the PSR check as an extra early return and do not alter the switch.",
+    "The list is capped at 250 rows (\"showing 250\"). The count shown is rows.length, so it is correct. Keep that logic.",
+    "list() re-renders every 4 half-hours through update(). The toggle must live outside #cu-list, or its state will be lost. Keep the toggle's pressed state in `cf` and render it from `cf` in mount(), because the view is remounted on navigation and `cf` persists at module level.",
+    "customers.js also holds dead code (an old `flex` view). Do not edit it.",
+    "The toggle must not break the existing `#cu-f` onclick handler, which uses `e.target.closest(\"button\")`. A button placed inside #cu-f would set cf.f to undefined, so place the toggle outside #cu-f or give it its own handler.",
+    "Seeded data should include PSR customers, but the smoke test should read counts from the DOM or `PE.sim.accts` rather than hard-code numbers."
+  ]
+}
