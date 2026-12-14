@@ -1,0 +1,43 @@
+# Peak Energy Operations
+
+A demo operations console for a fictional UK energy retailer, run on simulated data: 5,000 households and about
+3,500 business sites, run by a fleet of AI agents with people handling the exceptions. Built by Indicium AI.
+
+It ships as one self-contained HTML page, published as a claude.ai artifact. This repo is its source, and the
+pilot app for the software factory.
+
+## Run it
+
+```bash
+npm ci
+```
+
+```bash
+npm run preview
+```
+
+Then open http://127.0.0.1:4173/preview/ (AI features answered by a deterministic stub) or
+http://127.0.0.1:4173/ (the production build; outside claude.ai it falls back to simulated replies).
+
+## Test it
+
+```bash
+npm run check
+```
+
+That runs lint, the Vitest unit tests and the Playwright smoke suite (one test per view, plus the AI paths).
+If Playwright has no browser on your machine, run `npx playwright install chromium` once.
+
+## Publish
+
+The production build, `dist/index.html`, is the artifact page. CI uploads it on every run as
+`peak-energy-ops-build-<sha>`. After a merge to `main`, republish it to the existing artifact URL from a
+Claude session (Artifact tool, publish with that URL). This step is manual for now.
+
+## Notes
+
+- The simulation engine, `src/vendor/peaksim.min.js`, is a compiled bundle copied from the artifact. Its source
+  is not in this repo, so it is read-only: lint and a unit test fail if it changes.
+- `baseline/artifact.html` is the original artifact as served. The first production build was checked against it
+  view by view, and all 16 views rendered identically.
+- See `CLAUDE.md` for layout and conventions.

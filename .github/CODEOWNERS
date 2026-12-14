@@ -1,0 +1,7 @@
+# Every change needs a review from a code owner. The factory's GitHub App can never approve its own PRs.
+*                    @davidwing-alt
+# Guardrail files: factory agents are blocked from editing these, and a person must review any change.
+/.github/            @davidwing-alt
+/.factory/           @davidwing-alt
+/src/vendor/         @davidwing-alt
+/CLAUDE.md           @davidwing-alt

@@ -1,0 +1,56 @@
+# Software factory config for this repo. The factory reads only this file to learn how to work here.
+# Schema: software-factory/factory/schemas/factory.schema.json (Phase 1).
+version: 1
+app: peak-energy-ops
+stack: static-web
+
+commands:
+  install: npm ci
+  lint: npm run lint
+  unit: npm test
+  e2e_smoke: npm run test:smoke
+  e2e_smoke_view: npm run build && npm run build:preview && npx playwright test --trace off --grep "@smoke view {view} "
+  build: npm run build
+  preview: npm run preview
+
+paths:
+  source: [src/**]
+  tests: [tests/**]
+  # Agents may read these but never write them (enforced by the protected-paths hook and by lint).
+  protected:
+    - src/vendor/**        # PeakSim: compiled bundle, no source in this repo
+    - baseline/**          # the original artifact, kept for comparison
+    - .github/**
+    - .factory/**
+    - CLAUDE.md
+
+# Which checks QA runs, by what a change touches. First match wins; anything else runs everything.
+qa_tiers:
+  - when: [src/views/**]
+    run: [lint, unit, e2e_smoke_view]
+  - when: [src/shared/**, src/styles/**, src/index.html, src/boot.js]
+    run: [lint, unit, e2e_smoke]
+  - when: [tests/**]
+    run: [lint, unit, e2e_smoke]
+
+# Maps view files to the rail views they render, so e2e_smoke_view knows what to run.
+views:
+  src/views/ops.js: [mission, runs, desk]
+  src/views/customers.js: [customers, journeys, agents, arch]
+  src/views/flex.js: [flex]
+  src/views/business.js: [b-mission, b-quotes, b-accounts, b-billing, b-trading, b-desk, b-agents]
+  src/views/business-flex.js: [b-flex]
+
+sizing: { max_size: M, max_files_changed: 12 }
+
+gates:
+  submitters: [davidwing-alt]
+  spec_approvers: [davidwing-alt]
+  code_owners: [davidwing-alt]
+
+models:            # pinned model IDs, set in Phase 1 and reviewed each factory release
+  default: TBD
+  build: TBD
+
+# Placeholders until the budget question in the design spec is answered.
+limits: { feature_budget_usd: 15, monthly_budget_usd: 150, build_max_turns: 80 }
