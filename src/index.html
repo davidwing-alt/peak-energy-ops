@@ -1,0 +1,49 @@
+<meta charset="utf-8">
+<title>Peak Energy Operations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>@@include(styles/app.css)@@</style>
+<div class="loading" id="loading"><div class="box">
+  <svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><path d="M4 33 L16 12 L22 22 L27 15 L37 33 Z" fill="#699bfb"/><path d="M16 12 L19.5 18 L16.5 17 L13.5 19 Z" fill="#eef0ff"/><path d="M27 15 L29.5 19.5 L27 18.6 L25 20 Z" fill="#aae2e5"/></svg>
+  <h2 style="font-size:20px">Peak Energy</h2>
+  <div class="muted" id="loadmsg">Generating 5,000 households, ~3,500 business sites and their half-hourly reads…</div>
+  <div class="bar"><i id="loadbar"></i></div>
+  <div class="dim mono" style="font-size:11px">Built by Indicium AI · fictional retailer · simulated data</div>
+</div></div>
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 33 L16 12 L22 22 L27 15 L37 33 Z" fill="#699bfb"/><path d="M16 12 L19.5 18 L16.5 17 L13.5 19 Z" fill="#eef0ff"/><path d="M27 15 L29.5 19.5 L27 18.6 L25 20 Z" fill="#aae2e5"/></svg>
+    <div>Peak Energy<small id="brand-sub">Residential operations</small></div>
+  </div>
+  <div class="seg" id="seg" role="group" aria-label="Customer segment"><button data-seg="res">Residential</button><button data-seg="biz">Business</button></div>
+  <div class="clock">
+    <div class="when"><b id="clk-date">–</b><span id="clk-time">–</span></div>
+    <button class="ibtn pri" id="btn-play" aria-label="Play or pause"></button>
+    <div class="speed" id="speed" role="group" aria-label="Speed"><button data-s="1">1×</button><button data-s="4">4×</button><button data-s="16">16×</button><button data-s="64">64×</button></div>
+    <div class="prog" title="Simulation progress, 1 Oct 2025 to 31 Mar 2026"><i id="clk-prog"></i></div>
+  </div>
+  <div class="topr">
+    <div class="inject"><button class="pillbtn warn" id="btn-inject" aria-haspopup="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span>Inject event</span></button><div class="menu" id="menu" hidden></div></div>
+    <span class="ai" id="ai-status" title="Live Claude for chat and exception triage"><i></i><span>AI</span></span>
+    <span class="built">Built by Indicium AI</span>
+  </div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Views"></nav>
+<main id="main"></main>
+
+<aside class="drawer" id="drawer" aria-label="Decision trace"><div class="dh"><div id="dr-h"></div><button class="ibtn" id="dr-x" aria-label="Close">✕</button></div><div class="db" id="dr-b"></div></aside>
+
+<script>@@include(vendor/peaksim.min.js)@@</script>
+<script>@@include(shared/agents.js)@@</script>
+<script>@@include(shared/core.js)@@</script>
+<script>@@include(views/ops.js)@@</script>
+<script>@@include(views/customers.js)@@</script>
+<script>@@include(views/flex.js)@@</script>
+<script>@@include(views/business.js)@@</script>
+<script>@@include(views/business-flex.js)@@</script>
+<script>@@include(boot.js)@@</script>
+
