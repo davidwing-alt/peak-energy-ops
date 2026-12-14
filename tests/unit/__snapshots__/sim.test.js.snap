@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`residential simulation > matches the recorded baseline for seed 7 (characterisation test) 1`] = `
+{
+  "billTotal": 51400.62,
+  "bills": 546,
+  "feed": 779,
+  "runs": 61,
+  "totals": {
+    "automation": 0.9221556886227544,
+    "cases": 668,
+    "exceptions": 52,
+    "humanMin": 534,
+    "open": 3,
+    "tasks": 62118,
+    "tiers": [
+      60901,
+      899,
+      318,
+    ],
+  },
+}
+`;

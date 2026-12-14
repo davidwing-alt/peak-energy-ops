@@ -4,13 +4,20 @@
   "private": true,
   "description": "Peak Energy Operations: a demo operations console for a fictional UK energy retailer, on simulated data.",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
+    "lint": "node scripts/lint.mjs",
     "build": "node scripts/build.mjs --mode=production",
     "build:preview": "node scripts/build.mjs --mode=preview",
-    "serve": "node scripts/serve.mjs",
+    "preview": "npm run build && npm run build:preview && node scripts/serve.mjs",
     "test": "vitest run",
-    "test:smoke": "npm run build:preview && playwright test --grep @smoke",
-    "check": "npm run build && npm test && npm run test:smoke"
+    "test:smoke": "npm run build && npm run build:preview && playwright test --grep @smoke --trace off",
+    "check": "npm run lint && npm test && npm run test:smoke"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "vitest": "5.1.2"
   }
 }
