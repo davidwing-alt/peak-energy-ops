@@ -1,13 +1,7 @@
 {
   "pass": 0,
-  "verdict": "fix",
-  "blocking": [
-    {
-      "source": "check",
-      "title": "`npm run build && npm run build:preview && npx playwright test --trace off --grep \"@smoke view (customers|journeys|agents|arch) |#7 AC-\"` failed",
-      "detail": "  ✓  2 [chromium] › tests/smoke/customers-chat-bold.spec.js:16:1 › @smoke #7 AC-1: several bold spans in one reply are each bold (2.0s)\n  ✘  3 [chromium] › tests/smoke/customers-chat-bold.spec.js:22:1 › @smoke #7 AC-1: other HTML in an agent reply is not rendered as markup (17.1s)\n  ✓  4 [chromium] › tests/smoke/customers-chat-bold.spec.js:28:1 › @smoke #7 AC-2: a customer message with ** is shown exactly as typed (2.2s)\n  ✓  5 [chromium] › tests/smoke/views.spec.js:13:3 › @smoke view customers (Customers) renders and runs without errors (3.7s)\n  ✓  6 [chromium] › tests/smoke/views.spec.js:13:3 › @smoke view journeys (Journeys) renders and runs without errors (3.5s)\n  ✓  7 [chromium] › tests/smoke/views.spec.js:13:3 › @smoke view agents (Agent fleet) renders and runs without errors (3.6s)\n  ✓  8 [chromium] › tests/smoke/views.spec.js:13:3 › @smoke view arch (Architecture) renders and runs without errors (3.6s)\n\n\n  1) [chromium] › tests/smoke/customers-chat-bold.spec.js:22:1 › @smoke #7 AC-1: other HTML in an agent reply is not rendered as markup \n\n    Error: expect(locator).toHaveCount(expected) failed\n\n    Locator:  locator('#inj')\n    Expected: 0\n    Received: 1\n    Timeout:  15000ms\n\n    Call log:\n      - Expect \"toHaveCount\" locator('#inj') with timeout 15000ms\n      - waiting for locator('#inj')\n        34 × locator resolved to 1 element\n           - unexpected value \"1\"\n\n\n      23 |   await openChat(page, [{ r: \"a\", t: \"**ok** <i id=\\\"inj\\\">x</i>\" }]);\n      24 |   await expect(page.locator(\"#ch-msgs .msg.a b\")).toHaveText(\"ok\");\n    > 25 |   await expect(page.locator(\"#inj\")).toHaveCount(0);\n         |                                      ^\n      26 | });\n      27 |\n      28 | test(\"@smoke #7 AC-2: a customer message with ** is shown exactly as typed\", async ({ page }) => {\n        at /home/runner/work/peak-energy-ops/peak-energy-ops/tests/smoke/customers-chat-bold.spec.js:25:38\n\n    Error Context: test-results/customers-chat-bold--smoke-8706f-y-is-not-rendered-as-markup-chromium/error-context.md\n\n  1 failed\n    [chromium] › tests/smoke/customers-chat-bold.spec.js:22:1 › @smoke #7 AC-1: other HTML in an agent reply is not rendered as markup \n  7 passed (41.3s)\n"
-    }
-  ],
+  "verdict": "pass",
+  "blocking": [],
   "medium": [
     {
       "source": "check",
@@ -27,13 +21,13 @@
       "key": "unit",
       "command": "npm test",
       "passed": true,
-      "seconds": 1
+      "seconds": 2
     },
     {
       "key": "e2e_smoke_view",
       "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"@smoke view (customers|journeys|agents|arch) |#7 AC-\"",
-      "passed": false,
-      "seconds": 42
+      "passed": true,
+      "seconds": 29
     }
   ],
   "conformance": [
@@ -53,7 +47,7 @@
   "ac_map": [
     {
       "ac": "AC-1",
-      "passed": false,
+      "passed": true,
       "tests": [
         {
           "file": "tests/smoke/customers-chat-bold.spec.js",
@@ -80,6 +74,6 @@
       ]
     }
   ],
-  "code_summary": null,
-  "security_summary": null
+  "code_summary": "The change is small and matches the plan. In `draw()` in `src/views/customers.js`, agent messages are escaped with `esc()` and then `**text**` is turned into `<b>`. Customer messages stay escaped plain text. I found no concrete defects. I read the diff and plan only and ran no tests.",
+  "security_summary": "No vulnerabilities found. The `bold()` helper in src/views/customers.js escapes the text with `esc()` first. It then swaps `**x**` for `<b>x</b>`, so model output can't inject markup. User messages are still escaped only. No dependencies, secrets or dynamic code execution were added."
 }
