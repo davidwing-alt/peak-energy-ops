@@ -60,6 +60,8 @@ deferred: []
 
 ## Implementation Notes
 
+- 2026-12-15: Fix pass — agent replies are now escaped with `esc()` before `**text**` is turned into `<b>`, so other HTML in a reply shows as text (fixes the failing AC-1 injection test).
+
 ## Plan Change Log
 
 ## Review Triage Log
