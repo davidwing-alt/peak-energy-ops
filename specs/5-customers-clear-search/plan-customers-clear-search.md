@@ -60,6 +60,8 @@ deferred: []
 
 ## Implementation Notes
 
+- 2026-12-15: Fix pass — the Clear handler now resets `cf.q` and calls `this.list(true)` (before, it only emptied the input, so the list stayed filtered); it does nothing when the search is already empty.
+
 ## Plan Change Log
 
 ## Review Triage Log

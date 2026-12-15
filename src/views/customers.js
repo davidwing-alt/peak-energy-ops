@@ -33,7 +33,7 @@
         <div class="cust"><div class="clist"><input id="cu-q" type="search" placeholder="Search name, account or postcode" aria-label="Search customers" value="${esc(cf.q)}"><button class="pillbtn" id="cu-clear" type="button">Clear</button><div class="fchips" id="cu-psr"><button aria-pressed="${cf.psr}" title="Show only customers on the Priority Services Register">PSR only</button></div><div class="fchips" id="cu-f">${FILTERS.map(([k, l]) => `<button data-f="${k}" aria-pressed="${cf.f === k}">${l}</button>`).join("")}</div><div class="crows" id="cu-list"></div></div>
         <div class="c360" id="cu-360"></div></div></div>`;
       $("#cu-q").oninput = e => { cf.q = e.target.value; this.list(true); };
-      $("#cu-clear").onclick = () => { $("#cu-q").value = ""; };
+      $("#cu-clear").onclick = () => { if (!cf.q && !$("#cu-q").value) return; $("#cu-q").value = ""; cf.q = ""; this.list(true); };
       $("#cu-psr button").onclick = e => { cf.psr = !cf.psr; e.currentTarget.setAttribute("aria-pressed", cf.psr); this.list(true); };
       $("#cu-f").onclick = e => { const b = e.target.closest("button"); if (!b) return; cf.f = b.dataset.f; $$("#cu-f button").forEach(x => x.setAttribute("aria-pressed", x === b)); this.list(true); };
       $("#cu-list").onclick = e => { const r = e.target.closest("[data-i]"); if (r) { PE.state.sel = +r.dataset.i; hhDay = null; this.list(true); this.render360(); } };
