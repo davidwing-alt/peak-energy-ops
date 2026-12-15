@@ -5,15 +5,16 @@
     {
       "source": "check",
       "title": "`npm run build && npm run build:preview && npx playwright test --trace off --grep \"@smoke view (customers|journeys|agents|arch) |#7 AC-\"` failed",
-      "detail": "  ✓  2 [chromium] › tests/smoke/customers-chat-bold.spec.js:16:1 › @smoke #7 AC-1: several bold spans in one reply are each bold (2.8s)\n  ✘  3 [chromium] › tests/smoke/customers-chat-bold.spec.js:22:1 › @smoke #7 AC-1: other HTML in an agent reply is not rendered as markup (17.9s)\n  ✓  4 [chromium] › tests/smoke/customers-chat-bold.spec.js:28:1 › @smoke #7 AC-2: a customer message with ** is shown exactly as typed (2.8s)\n  ✓  5 [chromium] › tests/smoke/views.spec.js:13:3 › @smoke view customers (Customers) renders and runs without errors (4.1s)\n  ✓  6 [chromium] › tests/smoke/views.spec.js:13:3 › @smoke view journeys (Journeys) renders and runs without errors (4.1s)\n  ✓  7 [chromium] › tests/smoke/views.spec.js:13:3 › @smoke view agents (Agent fleet) renders and runs without errors (4.1s)\n  ✓  8 [chromium] › tests/smoke/views.spec.js:13:3 › @smoke view arch (Architecture) renders and runs without errors (4.1s)\n\n\n  1) [chromium] › tests/smoke/customers-chat-bold.spec.js:22:1 › @smoke #7 AC-1: other HTML in an agent reply is not rendered as markup \n\n    Error: expect(locator).toHaveCount(expected) failed\n\n    Locator:  locator('#inj')\n    Expected: 0\n    Received: 1\n    Timeout:  15000ms\n\n    Call log:\n      - Expect \"toHaveCount\" locator('#inj') with timeout 15000ms\n      - waiting for locator('#inj')\n        34 × locator resolved to 1 element\n           - unexpected value \"1\"\n\n\n      23 |   await openChat(page, [{ r: \"a\", t: \"**ok** <i id=\\\"inj\\\">x</i>\" }]);\n      24 |   await expect(page.locator(\"#ch-msgs .msg.a b\")).toHaveText(\"ok\");\n    > 25 |   await expect(page.locator(\"#inj\")).toHaveCount(0);\n         |                                      ^\n      26 | });\n      27 |\n      28 | test(\"@smoke #7 AC-2: a customer message with ** is shown exactly as typed\", async ({ page }) => {\n        at /home/runner/work/peak-energy-ops/peak-energy-ops/tests/smoke/customers-chat-bold.spec.js:25:38\n\n    Error Context: test-results/customers-chat-bold--smoke-8706f-y-is-not-rendered-as-markup-chromium/error-context.md\n\n  1 failed\n    [chromium] › tests/smoke/customers-chat-bold.spec.js:22:1 › @smoke #7 AC-1: other HTML in an agent reply is not rendered as markup \n  7 passed (44.4s)\n"
-    },
-    {
-      "source": "check",
-      "title": "Dependency review failed",
-      "detail": "A dependency with a known vulnerability or a disallowed licence was added."
+      "detail": "  ✓  2 [chromium] › tests/smoke/customers-chat-bold.spec.js:16:1 › @smoke #7 AC-1: several bold spans in one reply are each bold (2.0s)\n  ✘  3 [chromium] › tests/smoke/customers-chat-bold.spec.js:22:1 › @smoke #7 AC-1: other HTML in an agent reply is not rendered as markup (17.1s)\n  ✓  4 [chromium] › tests/smoke/customers-chat-bold.spec.js:28:1 › @smoke #7 AC-2: a customer message with ** is shown exactly as typed (2.2s)\n  ✓  5 [chromium] › tests/smoke/views.spec.js:13:3 › @smoke view customers (Customers) renders and runs without errors (3.7s)\n  ✓  6 [chromium] › tests/smoke/views.spec.js:13:3 › @smoke view journeys (Journeys) renders and runs without errors (3.5s)\n  ✓  7 [chromium] › tests/smoke/views.spec.js:13:3 › @smoke view agents (Agent fleet) renders and runs without errors (3.6s)\n  ✓  8 [chromium] › tests/smoke/views.spec.js:13:3 › @smoke view arch (Architecture) renders and runs without errors (3.6s)\n\n\n  1) [chromium] › tests/smoke/customers-chat-bold.spec.js:22:1 › @smoke #7 AC-1: other HTML in an agent reply is not rendered as markup \n\n    Error: expect(locator).toHaveCount(expected) failed\n\n    Locator:  locator('#inj')\n    Expected: 0\n    Received: 1\n    Timeout:  15000ms\n\n    Call log:\n      - Expect \"toHaveCount\" locator('#inj') with timeout 15000ms\n      - waiting for locator('#inj')\n        34 × locator resolved to 1 element\n           - unexpected value \"1\"\n\n\n      23 |   await openChat(page, [{ r: \"a\", t: \"**ok** <i id=\\\"inj\\\">x</i>\" }]);\n      24 |   await expect(page.locator(\"#ch-msgs .msg.a b\")).toHaveText(\"ok\");\n    > 25 |   await expect(page.locator(\"#inj\")).toHaveCount(0);\n         |                                      ^\n      26 | });\n      27 |\n      28 | test(\"@smoke #7 AC-2: a customer message with ** is shown exactly as typed\", async ({ page }) => {\n        at /home/runner/work/peak-energy-ops/peak-energy-ops/tests/smoke/customers-chat-bold.spec.js:25:38\n\n    Error Context: test-results/customers-chat-bold--smoke-8706f-y-is-not-rendered-as-markup-chromium/error-context.md\n\n  1 failed\n    [chromium] › tests/smoke/customers-chat-bold.spec.js:22:1 › @smoke #7 AC-1: other HTML in an agent reply is not rendered as markup \n  7 passed (41.3s)\n"
     }
   ],
-  "medium": [],
+  "medium": [
+    {
+      "source": "check",
+      "title": "Dependency review could not run",
+      "detail": "Check the dependency graph setting and the job's permissions; dependencies were not reviewed."
+    }
+  ],
   "low": [],
   "checks": [
     {
@@ -26,13 +27,13 @@
       "key": "unit",
       "command": "npm test",
       "passed": true,
-      "seconds": 2
+      "seconds": 1
     },
     {
       "key": "e2e_smoke_view",
       "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"@smoke view (customers|journeys|agents|arch) |#7 AC-\"",
       "passed": false,
-      "seconds": 46
+      "seconds": 42
     }
   ],
   "conformance": [
@@ -52,6 +53,7 @@
   "ac_map": [
     {
       "ac": "AC-1",
+      "passed": false,
       "tests": [
         {
           "file": "tests/smoke/customers-chat-bold.spec.js",
@@ -65,18 +67,17 @@
           "file": "tests/smoke/customers-chat-bold.spec.js",
           "title": "@smoke #7 AC-1: other HTML in an agent reply is not rendered as markup"
         }
-      ],
-      "passed": false
+      ]
     },
     {
       "ac": "AC-2",
+      "passed": true,
       "tests": [
         {
           "file": "tests/smoke/customers-chat-bold.spec.js",
           "title": "@smoke #7 AC-2: a customer message with ** is shown exactly as typed"
         }
-      ],
-      "passed": true
+      ]
     }
   ],
   "code_summary": null,
