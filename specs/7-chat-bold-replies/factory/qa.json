@@ -1,0 +1,47 @@
+{
+  "ac_map": [
+    {
+      "ac": "AC-1",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/smoke/customers-chat-bold.spec.js",
+          "title": "@smoke #7 AC-1: agent replies show **text** in bold without asterisks"
+        },
+        {
+          "file": "tests/smoke/customers-chat-bold.spec.js",
+          "title": "@smoke #7 AC-1: several bold spans in one reply are each bold"
+        },
+        {
+          "file": "tests/smoke/customers-chat-bold.spec.js",
+          "title": "@smoke #7 AC-1: other HTML in an agent reply is not rendered as markup"
+        }
+      ]
+    },
+    {
+      "ac": "AC-2",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/smoke/customers-chat-bold.spec.js",
+          "title": "@smoke #7 AC-2: a customer message with ** is shown exactly as typed"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "command": "npm run lint",
+      "passed": true
+    },
+    {
+      "command": "npm test",
+      "passed": true
+    },
+    {
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"@smoke view (customers|journeys|agents|arch) |#7 AC-\"",
+      "passed": true
+    }
+  ],
+  "notes": "The build agent's four smoke tests already cover AC-1, the IO-1 case and AC-2/IO-2, and all carry the `#7 AC-n:` tag, so I wrote no new tests. They seed PE.chats with an agent reply and drive the real chat form for the customer message. Beyond the plan, they also cover several bold spans in one reply and HTML in an agent reply being escaped. All checks passed: lint, 15 unit tests, and 8 Playwright tests (4 for #7, 4 existing view smoke tests). I did not see build.json; /tmp/factory-run/build.json was missing. I found no suspected bugs."
+}

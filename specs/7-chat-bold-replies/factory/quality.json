@@ -1,0 +1,79 @@
+{
+  "pass": 0,
+  "verdict": "pass",
+  "blocking": [],
+  "medium": [
+    {
+      "source": "check",
+      "title": "Dependency review could not run",
+      "detail": "Check the dependency graph setting and the job's permissions; dependencies were not reviewed."
+    }
+  ],
+  "low": [],
+  "checks": [
+    {
+      "key": "lint",
+      "command": "npm run lint",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "key": "unit",
+      "command": "npm test",
+      "passed": true,
+      "seconds": 2
+    },
+    {
+      "key": "e2e_smoke_view",
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"@smoke view (customers|journeys|agents|arch) |#7 AC-\"",
+      "passed": true,
+      "seconds": 29
+    }
+  ],
+  "conformance": [
+    {
+      "ac": "AC-1",
+      "files": [
+        "tests/smoke/customers-chat-bold.spec.js"
+      ]
+    },
+    {
+      "ac": "AC-2",
+      "files": [
+        "tests/smoke/customers-chat-bold.spec.js"
+      ]
+    }
+  ],
+  "ac_map": [
+    {
+      "ac": "AC-1",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/smoke/customers-chat-bold.spec.js",
+          "title": "@smoke #7 AC-1: agent replies show **text** in bold without asterisks"
+        },
+        {
+          "file": "tests/smoke/customers-chat-bold.spec.js",
+          "title": "@smoke #7 AC-1: several bold spans in one reply are each bold"
+        },
+        {
+          "file": "tests/smoke/customers-chat-bold.spec.js",
+          "title": "@smoke #7 AC-1: other HTML in an agent reply is not rendered as markup"
+        }
+      ]
+    },
+    {
+      "ac": "AC-2",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/smoke/customers-chat-bold.spec.js",
+          "title": "@smoke #7 AC-2: a customer message with ** is shown exactly as typed"
+        }
+      ]
+    }
+  ],
+  "code_summary": "The change is small and matches the plan. In `draw()` in `src/views/customers.js`, agent messages are escaped with `esc()` and then `**text**` is turned into `<b>`. Customer messages stay escaped plain text. I found no concrete defects. I read the diff and plan only and ran no tests.",
+  "security_summary": "No vulnerabilities found. The `bold()` helper in src/views/customers.js escapes the text with `esc()` first. It then swaps `**x**` for `<b>x</b>`, so model output can't inject markup. User messages are still escaped only. No dependencies, secrets or dynamic code execution were added."
+}
