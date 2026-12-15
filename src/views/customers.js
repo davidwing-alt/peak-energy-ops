@@ -139,7 +139,8 @@
         <div class="msgs" id="ch-msgs"></div>
         <div><div class="sugg" id="ch-sugg">${["Why is my bill higher this month?", "Can you lower my Direct Debit?", "How much do I use at night?", "I'm struggling to pay this month"].map(q => `<button>${q}</button>`).join("")}</div>
         <form class="cin" id="ch-form"><input id="ch-in" placeholder="Message your Peak agent" aria-label="Message" autocomplete="off"><button class="pillbtn pri" type="submit">Send</button></form></div></div>`;
-      const draw = () => { const m = $("#ch-msgs"); if (!m) return; m.innerHTML = log.map(x => `<div class="msg ${x.r}">${esc(x.t)}</div>`).join(""); m.scrollTop = m.scrollHeight; };
+      const bold = t => t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+      const draw = () => { const m = $("#ch-msgs"); if (!m) return; m.innerHTML = log.map(x => `<div class="msg ${x.r}">${x.r === "a" ? bold(x.t) : esc(x.t)}</div>`).join(""); m.scrollTop = m.scrollHeight; };
       draw();
       const send = async q => {
         if (!q.trim()) return;
