@@ -1,0 +1,43 @@
+{
+  "ac_map": [
+    {
+      "ac": "AC-1",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/smoke/customers-clear.spec.js",
+          "title": "@smoke #5 AC-1: Clear empties the search and lists every customer for the current chips"
+        },
+        {
+          "file": "tests/smoke/customers-clear.spec.js",
+          "title": "@smoke #5 AC-1: Clear keeps the PSR only toggle and resets only the search text"
+        }
+      ]
+    },
+    {
+      "ac": "AC-2",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/smoke/customers-clear.spec.js",
+          "title": "@smoke #5 AC-2: Clear with an empty search leaves the list and count unchanged"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "command": "npm run lint",
+      "passed": true
+    },
+    {
+      "command": "npm test",
+      "passed": true
+    },
+    {
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"@smoke view (customers|journeys|agents|arch) |#5 AC-\"",
+      "passed": true
+    }
+  ],
+  "notes": "The build agent's smoke tests in tests/smoke/customers-clear.spec.js already proved both ACs and were already tagged \"#5 AC-n:\", so I wrote no new tests. Expected values come from app state (PE.sim.accts), and nothing is hard-coded. They cover IO-1 (search, then Clear) and IO-2 (Clear on an empty box), plus a check that the PSR only toggle survives Clear. All checks passed: lint, 15 unit tests, and 7 smoke tests. /tmp/factory-run/build.json did not exist, so I worked from the plan and the git diff. I found no suspected bugs."
+}
