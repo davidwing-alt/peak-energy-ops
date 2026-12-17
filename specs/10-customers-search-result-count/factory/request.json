@@ -1,0 +1,11 @@
+{
+  "issue": 10,
+  "url": "https://github.com/davidwing-alt/peak-energy-ops/issues/10",
+  "author": "davidwing-alt",
+  "title": "Show how many customers match the search",
+  "what": "Under the Customers search box, show the number of customers in the current list, e.g. \"42 customers\" or \"1 customer\". It updates as you type in the search and when the filter chips or the PSR toggle change.",
+  "why": "Agents can't tell how many customers a search or filter matched without scrolling the whole list.",
+  "acceptance": "The count shows the number of customers in the list.\nIt uses \"customer\" for exactly one and \"customers\" otherwise.\nIt updates when the search text, a chip or the PSR toggle changes.",
+  "priority": "Normal",
+  "clarifications": []
+}
