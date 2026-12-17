@@ -1,0 +1,109 @@
+{
+  "pass": 0,
+  "verdict": "fix",
+  "blocking": [
+    {
+      "source": "check",
+      "title": "`npm run build && npm run build:preview && npx playwright test --trace off --grep \"#12 AC-\"` failed",
+      "detail": "\n> peak-energy-ops@0.1.0 build\n> node scripts/build.mjs --mode=production\n\nbuilt dist/index.html (production, 394,579 chars)\n\n> peak-energy-ops@0.1.0 build:preview\n> node scripts/build.mjs --mode=preview\n\nbuilt dist/preview/index.html (preview, 396,458 chars)\nError: No tests found\n\n"
+    }
+  ],
+  "medium": [],
+  "low": [],
+  "checks": [
+    {
+      "key": "lint",
+      "command": "npm run lint",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "key": "unit",
+      "command": "npm test",
+      "passed": true,
+      "seconds": 2
+    },
+    {
+      "key": "e2e_smoke_view",
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"#12 AC-\"",
+      "passed": false,
+      "seconds": 2
+    },
+    {
+      "key": "build",
+      "command": "npm run build",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "conformance": [
+    {
+      "ac": "AC-1",
+      "files": [
+        "tests/unit/readme.test.js"
+      ]
+    },
+    {
+      "ac": "AC-2",
+      "files": [
+        "tests/unit/readme.test.js"
+      ]
+    },
+    {
+      "ac": "AC-3",
+      "files": [
+        "tests/unit/readme.test.js"
+      ]
+    },
+    {
+      "ac": "AC-4",
+      "files": [
+        "tests/unit/readme.test.js"
+      ]
+    }
+  ],
+  "ac_map": [
+    {
+      "ac": "AC-1",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/unit/readme.test.js",
+          "title": "#12 AC-1: shows a Feature records heading straight after Notes"
+        }
+      ]
+    },
+    {
+      "ac": "AC-2",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/unit/readme.test.js",
+          "title": "#12 AC-2: explains the folder holds the approved plan, JSON records and that the PR links its issue"
+        }
+      ]
+    },
+    {
+      "ac": "AC-3",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/unit/readme.test.js",
+          "title": "#12 AC-3: the example link resolves to an existing specs folder with a plan and factory records"
+        }
+      ]
+    },
+    {
+      "ac": "AC-4",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/unit/readme.test.js",
+          "title": "#12 AC-4: README.md is the only changed file outside specs/"
+        }
+      ]
+    }
+  ],
+  "code_summary": null,
+  "security_summary": null
+}
