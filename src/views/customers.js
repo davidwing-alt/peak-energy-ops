@@ -30,7 +30,7 @@
     mount(el) {
       if (PE.state.sel == null) PE.state.sel = pickDefault();
       el.innerHTML = `<div class="view"><div class="vhead"><div><h1>Customers</h1><p>Every account has its own Customer Agent with lifetime memory. Open any customer to see their half-hourly usage, bills, journey timeline, what their agent remembers, and talk to the agent yourself.</p></div></div>
-        <div class="cust"><div class="clist"><input id="cu-q" type="search" placeholder="Search name, account or postcode" aria-label="Search customers" value="${esc(cf.q)}"><button class="pillbtn" id="cu-clear" type="button">Clear</button><div class="fchips" id="cu-psr"><button aria-pressed="${cf.psr}" title="Show only customers on the Priority Services Register">PSR only</button></div><div class="fchips" id="cu-f">${FILTERS.map(([k, l]) => `<button data-f="${k}" aria-pressed="${cf.f === k}">${l}</button>`).join("")}</div><div class="crows" id="cu-list"></div></div>
+        <div class="cust"><div class="clist"><input id="cu-q" type="search" placeholder="Search name, account or postcode" aria-label="Search customers" value="${esc(cf.q)}"><div class="mono dim" id="cu-count" style="font-size:10.5px"></div><button class="pillbtn" id="cu-clear" type="button">Clear</button><div class="fchips" id="cu-psr"><button aria-pressed="${cf.psr}" title="Show only customers on the Priority Services Register">PSR only</button></div><div class="fchips" id="cu-f">${FILTERS.map(([k, l]) => `<button data-f="${k}" aria-pressed="${cf.f === k}">${l}</button>`).join("")}</div><div class="crows" id="cu-list"></div></div>
         <div class="c360" id="cu-360"></div></div></div>`;
       $("#cu-q").oninput = e => { cf.q = e.target.value; this.list(true); };
       $("#cu-clear").onclick = () => { if (!cf.q && !$("#cu-q").value) return; $("#cu-q").value = ""; cf.q = ""; this.list(true); };
@@ -48,6 +48,7 @@
       const s = sim();
       const rows = s.accts.filter(match);
       const shown = rows.slice(0, 250);
+      $("#cu-count").textContent = `${num(rows.length)} ${rows.length === 1 ? "customer" : "customers"}`;
       $("#cu-list").innerHTML = `<div class="mono dim" style="font-size:10.5px;padding:4px 9px">${num(rows.length)} match${rows.length > 250 ? " · showing 250" : ""}</div>` + shown.map(a => `<div class="crow" data-i="${a.i}" aria-current="${a.i === PE.state.sel}"><b>${esc(a.name)}</b><span class="chip ${a.arrearsSince != null ? "arrears" : statusOf(a)}">${a.arrearsSince != null ? "arrears" : statusOf(a)}</span><span>${esc(a.c.id)} · ${esc(a.c.postcode)}</span><span>${esc(PE.S.PRODUCTS[a.product].short)}</span></div>`).join("");
     },
     render360() {
