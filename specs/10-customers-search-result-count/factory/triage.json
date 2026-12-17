@@ -1,0 +1,11 @@
+{
+  "decision": "go",
+  "type": "feature",
+  "size": "S",
+  "risk": "low",
+  "slug": "customers-search-result-count",
+  "summary": "Add a result count beneath the Customers view search box, such as \"42 customers\" or \"1 customer\". It uses the singular only for exactly one and the plural otherwise, including zero. It reflects the number of customers in the currently rendered list and updates whenever the search text, the filter chips or the PSR toggle change. Assumption: the change lives in the customers view in src/views/customers.js, and the count is the length of the filtered list. A smoke test tagged @smoke will cover the new behaviour.",
+  "questions": [],
+  "duplicate_of": null,
+  "reject_reason": ""
+}

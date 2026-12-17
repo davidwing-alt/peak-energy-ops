@@ -1,0 +1,79 @@
+{
+  "ac_map": [
+    {
+      "ac": "AC-1",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/smoke/customers-count.spec.js",
+          "title": "@smoke #10 AC-1: the count under the search box equals the list size"
+        }
+      ]
+    },
+    {
+      "ac": "AC-2",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/smoke/customers-count.spec.js",
+          "title": "@smoke #10 AC-2: one match shows \"1 customer\""
+        }
+      ]
+    },
+    {
+      "ac": "AC-3",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/smoke/customers-count.spec.js",
+          "title": "@smoke #10 AC-3: no match shows \"0 customers\""
+        }
+      ]
+    },
+    {
+      "ac": "AC-4",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/smoke/customers-count.spec.js",
+          "title": "@smoke #10 AC-4: changing the search text updates the count each time"
+        }
+      ]
+    },
+    {
+      "ac": "AC-5",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/smoke/customers-count.spec.js",
+          "title": "@smoke #10 AC-5: chips and the PSR toggle update the count"
+        }
+      ]
+    },
+    {
+      "ac": "AC-6",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/smoke/customers-count.spec.js",
+          "title": "@smoke #10 AC-6: Clear restores the unfiltered count and keeps the in-list match line"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "command": "npm run lint",
+      "passed": true
+    },
+    {
+      "command": "npm test",
+      "passed": true
+    },
+    {
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"@smoke view (customers|journeys|agents|arch) |#10 AC-\"",
+      "passed": true
+    }
+  ],
+  "notes": "The build agent's tests already covered every acceptance criterion and I/O row. I made two changes to tests/smoke/customers-count.spec.js. The combined \"AC-2 AC-4\" and \"AC-3 AC-4\" titles are now single-AC titles, so each matches the `#10 AC-n:` tag. I added a new AC-4 test. It types a postcode prefix, then a no-match string, then clears the box, and checks the count each time against the in-list match line and against values derived from the sim state. Expected values come from PE.sim, not hard-coded numbers. All checks pass: lint, 15 unit tests (snapshot unchanged), and 10 of 10 smoke tests (6 for #10 plus the customers, journeys, agents and arch view tests). I found no bugs in the feature."
+}

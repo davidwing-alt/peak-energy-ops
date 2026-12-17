@@ -1,0 +1,100 @@
+{
+  "files": [
+    {
+      "path": "src/views/customers.js",
+      "role": "change",
+      "reason": "Add a count element under the search input in the mount() markup and update it inside list() so every search, chip, PSR and Clear change refreshes it.",
+      "symbols": [
+        "PE.views.customers.mount",
+        "PE.views.customers.list",
+        "match",
+        "cf",
+        "num"
+      ]
+    },
+    {
+      "path": "src/styles/app.css",
+      "role": "change",
+      "reason": "Optional small style for the new count line, using existing tokens (--dim/--mono), near the .clist rules. Skip if the existing .mono.dim utility classes are enough.",
+      "symbols": [
+        ".clist",
+        ".fchips",
+        ".dim"
+      ]
+    },
+    {
+      "path": "tests/smoke/customers-count.spec.js",
+      "role": "create",
+      "reason": "New @smoke test for the issue's acceptance criteria: count text, singular for exactly 1, plural for 0 and many, updates on search, chip, PSR and Clear.",
+      "symbols": [
+        "openView",
+        "matchCount"
+      ]
+    },
+    {
+      "path": "tests/smoke/customers.spec.js",
+      "role": "read",
+      "reason": "Shows how the existing tests drive search, chips and PSR, and rely on the '#cu-list > div' first-child 'N match' line, which must stay unchanged.",
+      "symbols": [
+        "matchCount"
+      ]
+    },
+    {
+      "path": "tests/smoke/customers-clear.spec.js",
+      "role": "read",
+      "reason": "Latest example of a customers smoke test (#5). It also depends on '#cu-list > div' first-child 'N match', so the new count must be outside #cu-list.",
+      "symbols": [
+        "matchCount",
+        "searchTerm"
+      ]
+    },
+    {
+      "path": "tests/smoke/fixtures.js",
+      "role": "read",
+      "reason": "Provides test, expect and openView used by all smoke specs.",
+      "symbols": [
+        "openView"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/smoke/customers.spec.js",
+      "covers": "Customers list search, PSR toggle, chips and the in-list 'N match' line. This must keep passing.",
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"@smoke view customers \""
+    },
+    {
+      "path": "tests/smoke/customers-clear.spec.js",
+      "covers": "Clear button behaviour and match counts, which depend on '#cu-list > div' being the first child.",
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"#5\""
+    },
+    {
+      "path": "tests/smoke/views.spec.js",
+      "covers": "Every rail view mounts with no page or console errors.",
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"@smoke view customers \""
+    },
+    {
+      "path": "tests/smoke/customers-count.spec.js",
+      "covers": "New: the count under the search box, singular/plural and live updates (to be created).",
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"#10\""
+    }
+  ],
+  "conventions": [
+    "Template-literal HTML in mount(), with ids prefixed `cu-` (e.g. #cu-q, #cu-clear, #cu-psr, #cu-f, #cu-list). Use a new id like #cu-count.",
+    "Use num() from PE for the number. Plural rule: exactly 1 gives 'customer', anything else (including 0) gives 'customers'. UK English.",
+    "Every filter or search change already goes through this.list(true): oninput, Clear, PSR, chips and row click. Updating the count in list() covers all of them and the periodic update() refresh.",
+    "Style with the existing tokens and classes (e.g. `mono dim` with font-size 10.5px, as the in-list match line does). No new hard-coded colours.",
+    "Smoke tests: tag @smoke, e.g. '@smoke #10 AC-1: ...', use openView(page, 'customers'), stop the sim with PE.setPlaying(false), and compare against PE.sim.accts counts.",
+    "Count all matching rows (rows.length), not only the 250 rendered. The existing in-list line does the same and notes 'showing 250'."
+  ],
+  "risks": [
+    "Existing tests read '#cu-list > div' first child as 'N match'. Putting the new count inside #cu-list, or removing or altering that line, would break customers.spec.js and customers-clear.spec.js. Keep the count outside #cu-list.",
+    "The in-list 'N match' line already shows the count, so the two displays could look redundant. Keep both unless the spec says otherwise, to protect existing tests.",
+    "The .clist grid has gap 8px and is sticky. An extra element adds height, and .crows max-height is calc(100vh - 290px), so the layout may need a small allowance. The mobile rules at about line 320 of app.css are also affected.",
+    "A new count element must be placed directly under the input but outside list()'s innerHTML target, because list() re-renders #cu-list on every call. Update it by textContent, not by re-rendering the input, or the search box will lose focus.",
+    "The count must be refreshed on the periodic update() (every 4th hh), since account statuses change as the simulation runs. list() already runs then.",
+    "The count uses the same match() as the list, so with the default 'all' filter it excludes pending accounts.",
+    "customers.js also contains dead code for an older flex view. Do not touch it."
+  ],
+  "summary": "The Customers view lives in src/views/customers.js. mount() builds the search input, Clear button, PSR toggle, filter chips and the #cu-list container. list() applies match() to sim().accts and re-renders #cu-list, starting with an 'N match' line. Every search, chip, PSR and Clear change already calls list(true). The change adds a small count element (e.g. #cu-count, 'N customer(s)') directly under the search input, outside #cu-list, and sets its text from rows.length in list(). A new @smoke spec covers the acceptance criteria. Existing tests rely on the in-list match line, so it stays."
+}

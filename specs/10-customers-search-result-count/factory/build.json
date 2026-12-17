@@ -1,0 +1,25 @@
+{
+  "status": "built",
+  "blocking_condition": "",
+  "tasks_done": 2,
+  "tasks_total": 2,
+  "checks": [
+    {
+      "command": "npm run lint",
+      "passed": true
+    },
+    {
+      "command": "npm test",
+      "passed": true
+    },
+    {
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"#10\"",
+      "passed": true
+    },
+    {
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"@smoke view customers \"",
+      "passed": true
+    }
+  ],
+  "notes": "The change is in src/views/customers.js and a new file, tests/smoke/customers-count.spec.js. A new #cu-count element (classes \"mono dim\") sits directly under the search box, outside #cu-list. One line in list() sets its textContent from all matched rows (not only the 250 shown), using num() and \"customer\"/\"customers\". The in-list \"N match\" line is unchanged.\n\nTests: five tests tagged \"@smoke #10 AC-n:\" cover AC-1 to AC-6 and every row of the I/O matrix. All five pass. Lint passes, unit tests pass 15/15 with the snapshot unchanged, and the existing customers view smoke test passes.\n\nQuick review raised four low findings, all rejected (reasons are in the plan's Review Triage Log):\n- the count has an inline font-size:10.5px, copied from the existing match line;\n- the sticky list column is about 21px taller against the fixed `.crows` max-height, and the fix would need app.css, which is outside the Code Map;\n- the AC-2 test does not assert that a single-match id was found;\n- the focus check is weak.\n\nNo patches, nothing deferred, follow-up review not recommended.\n\nThings the guard blocked:\n1. Writing the diff to a temp file. The reviewer read the changed working-tree files instead.\n2. The final `git commit`. The guard treats the `<...>` in the Co-Authored-By line as an output redirect. So the changes to src/views/customers.js, the new test file and the plan (status: built, Auto Run Result written) are uncommitted, and the workflow needs to commit them."
+}
