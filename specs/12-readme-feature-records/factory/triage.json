@@ -1,0 +1,11 @@
+{
+  "decision": "go",
+  "type": "chore",
+  "size": "S",
+  "risk": "low",
+  "slug": "readme-feature-records",
+  "summary": "Add a short \"Feature records\" section to README.md after \"Notes\". It explains that each feature the software factory builds leaves its approved plan and the factory's JSON records in specs/<issue>-<slug>/, and that the PR links back to its issue. It links to one real example folder. Only README.md changes, plus the factory's own records under specs/. Assumption: no specs/ folders are on main yet, so the example link points to this run's own folder, specs/12-readme-feature-records/, which the factory creates.",
+  "questions": [],
+  "duplicate_of": null,
+  "reject_reason": ""
+}

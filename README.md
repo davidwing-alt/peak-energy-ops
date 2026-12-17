@@ -41,3 +41,14 @@ Claude session (Artifact tool, publish with that URL). This step is manual for n
 - `baseline/artifact.html` is the original artifact as served. The first production build was checked against it
   view by view, and all 16 views rendered identically.
 - See `CLAUDE.md` for layout and conventions.
+
+## Feature records
+
+- Each feature built by the software factory leaves its records in `specs/<issue>-<slug>/`, named after the
+  GitHub issue it came from.
+- The folder holds the approved plan, `plan-<slug>.md`, which sets out the intent, the boundaries and the
+  acceptance criteria the change was built against.
+- It also holds the factory's JSON records under `factory/`, such as the triage, build and quality results. Not
+  every folder holds every record.
+- The feature's pull request links back to its issue.
+- For an example, see [`specs/10-customers-search-result-count/`](specs/10-customers-search-result-count/).

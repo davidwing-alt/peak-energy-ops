@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "role": "change",
+      "reason": "Add a \"Feature records\" section after the existing \"## Notes\" section (ends line 43). The only file that needs editing.",
+      "symbols": [
+        "## Notes",
+        "## Feature records (new)"
+      ]
+    },
+    {
+      "path": "CLAUDE.md",
+      "role": "read",
+      "reason": "Source of conventions (UK English). Protected from edits in a factory feature."
+    },
+    {
+      "path": "specs/10-customers-search-result-count/plan-customers-search-result-count.md",
+      "role": "read",
+      "reason": "Real example plan with a full set of factory/*.json records (request, triage, context, build, qa, quality). Best candidate for the example link."
+    },
+    {
+      "path": ".factory/factory.yml",
+      "role": "read",
+      "reason": "Confirms the qa tier for *.md changes is lint+build and that specs/ is not protected."
+    }
+  ],
+  "tests": [
+    {
+      "path": "scripts/lint.mjs",
+      "covers": "Lint checks including protected-path checks. It does not appear to reference README.md or specs/.",
+      "command": "npm run lint"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "covers": "Build still succeeds. It is the QA tier for *.md changes and is unaffected by README edits.",
+      "command": "npm run build"
+    }
+  ],
+  "conventions": [
+    "UK English in all copy (README.md)",
+    "README sections are `##` headings with short prose or bullets. Notes uses `- ` bullets wrapped at about 110 columns with 2-space continuation indent. Commands go in fenced bash blocks.",
+    "Refer to files and paths in backticks, as in README.md Notes (`src/vendor/peaksim.min.js`).",
+    "Link to the example with a relative Markdown link, e.g. [specs/10-customers-search-result-count/](specs/10-customers-search-result-count/). Layout: specs/<n>-<slug>/plan-<slug>.md plus specs/<n>-<slug>/factory/*.json.",
+    "Do not edit CLAUDE.md, .factory/, .github/, baseline/ or src/vendor/ in a factory feature."
+  ],
+  "risks": [
+    "The example link must point to a folder that exists. specs/10-customers-search-result-count/ has the fullest record set in the working tree, but I could not confirm it is on main (git ls-tree was blocked by the guard).",
+    "Records vary: specs/5-* and 7-* have only qa/quality JSON plus a plan; specs/2-* has no qa/quality. Describe the records generically and do not promise every file in every folder.",
+    "Scope creep: acceptance criteria forbid changes outside README.md and the factory's own specs/ records. Do not touch CLAUDE.md.",
+    "Wording must match what the factory does: the plan is approved before the build and the PR links back to its issue. Do not invent file names."
+  ],
+  "summary": "Docs-only change. Insert a short \"## Feature records\" section into README.md after the final \"## Notes\" bullet (line 43). It says each factory-built feature leaves its approved plan (plan-<slug>.md) and JSON records (factory/*.json) in specs/<issue>-<slug>/, and that the PR links back to its issue. It links to one real example folder, preferably specs/10-customers-search-result-count/. No source, tests or config change. QA for *.md runs lint and build only."
+}

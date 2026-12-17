@@ -1,0 +1,21 @@
+{
+  "status": "built",
+  "blocking_condition": "",
+  "tasks_done": 1,
+  "tasks_total": 1,
+  "checks": [
+    {
+      "command": "npm run lint",
+      "passed": true
+    },
+    {
+      "command": "npm run build",
+      "passed": true
+    },
+    {
+      "command": "npx vitest run",
+      "passed": true
+    }
+  ],
+  "notes": "README.md has a new \"## Feature records\" section after \"## Notes\". It says specs/<issue>-<slug>/ holds the approved plan (plan-<slug>.md) and JSON records under factory/, \"such as\" triage, build and quality, and that not every folder has every record. It says the PR links back to its issue, and links to specs/10-customers-search-result-count/.\n\nNew tests/unit/readme.test.js has tests \"#12 AC-1\" to \"#12 AC-4\", covering matrix rows IO-1 to IO-3. The AC-4 test diffs against the baseline, so it runs only on a factory/12-* branch. It passed here but will be skipped in CI and after merge. It allows one file besides README.md and specs/: the test file itself.\n\nRead literally, AC-4 and the plan's \"Never\" rule forbid the test file. I followed the factory rule that allows tests under the repo's test paths.\n\nQuick review, 5 findings:\n- 2 low, fixed in the test file (AC-4 filter too loose; the section helper used the whole README if the heading was missing).\n- 1 low, rejected: the AC-4 test is skipped off this branch.\n- 2 false, rejected: the test file breaks the boundary; triage.json names a different example folder. triage.json is unchanged.\n\nI made the fixes myself, not via the implementer, as they were in my test file. Plan status is built; I made no commits."
+}

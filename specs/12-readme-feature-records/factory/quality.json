@@ -1,0 +1,89 @@
+{
+  "pass": 1,
+  "verdict": "pass",
+  "blocking": [],
+  "medium": [
+    {
+      "source": "code",
+      "severity": "P2",
+      "confidence": 55,
+      "category": "test",
+      "file": "tests/unit/readme.test.js",
+      "line": 50,
+      "title": "AC-4 test is silently skipped outside a factory/12-* branch and hard-codes a base SHA",
+      "detail": "On CI merge refs or a detached HEAD the branch name does not start with factory/12-, so the test is skipped and passes vacuously. The hard-coded base SHA also fails once history is rewritten or shallow, so the test does not reliably prove README.md is the only changed file.",
+      "fix": "Accept the skip as documented, or drop the test and rely on the plan's manual diff check. Avoid the hard-coded SHA."
+    }
+  ],
+  "low": [
+    {
+      "source": "code",
+      "severity": "P3",
+      "confidence": 40,
+      "category": "claude-md",
+      "file": "tests/smoke/readme.spec.js",
+      "line": 1,
+      "title": "Non-browser README checks added to the Playwright smoke suite",
+      "detail": "Smoke tests are meant to be tagged `@smoke`, and CLAUDE.md says smoke tests cover UI behaviour. This spec opens no page and is untagged. It duplicates tests/unit/readme.test.js, and the plan's Code Map lists only README.md.",
+      "fix": "Remove the duplicate smoke spec, or keep it only if the factory gate requires it."
+    }
+  ],
+  "checks": [
+    {
+      "key": "lint",
+      "command": "npm run lint",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "key": "unit",
+      "command": "npm test",
+      "passed": true,
+      "seconds": 1
+    },
+    {
+      "key": "e2e_smoke_view",
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"#12 AC-\"",
+      "passed": true,
+      "seconds": 1
+    },
+    {
+      "key": "build",
+      "command": "npm run build",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "conformance": [
+    {
+      "ac": "AC-1",
+      "files": [
+        "tests/smoke/readme.spec.js",
+        "tests/unit/readme.test.js"
+      ]
+    },
+    {
+      "ac": "AC-2",
+      "files": [
+        "tests/smoke/readme.spec.js",
+        "tests/unit/readme.test.js"
+      ]
+    },
+    {
+      "ac": "AC-3",
+      "files": [
+        "tests/smoke/readme.spec.js",
+        "tests/unit/readme.test.js"
+      ]
+    },
+    {
+      "ac": "AC-4",
+      "files": [
+        "tests/unit/readme.test.js"
+      ]
+    }
+  ],
+  "ac_map": null,
+  "code_summary": "README section is correct and meets all four ACs. The only issues are in the tests: the new Playwright spec is in the smoke suite and the AC-4 unit test depends on branch name and a hard-coded SHA.",
+  "security_summary": "The change adds a README section and two test files that only read local files, and it adds no new dependencies. There is no runtime code, no HTML sink, and no use of eval or dynamic script loading. The test code runs `git` through `execFileSync` with fixed arguments and no untrusted input. The change adds no secrets, and I found nothing exploitable."
+}
