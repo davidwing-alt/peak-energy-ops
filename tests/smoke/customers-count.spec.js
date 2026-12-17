@@ -30,7 +30,21 @@ test.describe("Customers search result count", () => {
     await expect(count).toHaveText(`${formatted} customers`);
   });
 
-  test("@smoke #10 AC-2 AC-4: one match shows \"1 customer\"", async ({ page }) => {
+  test("@smoke #10 AC-4: changing the search text updates the count each time", async ({ page }) => {
+    await open(page);
+    const all = await shownCount(page);
+    const q = await page.evaluate(() => PE.sim.accts.find(a => a.status !== "pending").c.postcode.slice(0, 2).toLowerCase());
+    await page.locator("#cu-q").fill(q);
+    const expected = await page.evaluate(t => PE.sim.accts.filter(a => a.status !== "pending" && (a.name.toLowerCase().includes(t) || a.c.id.toLowerCase().includes(t) || a.c.postcode.toLowerCase().includes(t))).length, q);
+    await expect.poll(() => shownCount(page)).toBe(expected);
+    expect(await shownCount(page)).toBe(await matchCount(page));
+    await page.locator("#cu-q").fill("zz-no-such-customer");
+    await expect.poll(() => shownCount(page)).toBe(0);
+    await page.locator("#cu-q").fill("");
+    await expect.poll(() => shownCount(page)).toBe(all);
+  });
+
+  test("@smoke #10 AC-2: one match shows \"1 customer\"", async ({ page }) => {
     await open(page);
     const term = await page.evaluate(() => {
       const live = PE.sim.accts.filter(a => a.status !== "pending");
@@ -46,7 +60,7 @@ test.describe("Customers search result count", () => {
     await expect(page.locator("#cu-q")).toBeFocused();
   });
 
-  test("@smoke #10 AC-3 AC-4: no match shows \"0 customers\"", async ({ page }) => {
+  test("@smoke #10 AC-3: no match shows \"0 customers\"", async ({ page }) => {
     await open(page);
     await page.locator("#cu-q").fill("zz-no-such-customer");
     await expect(page.locator("#cu-count")).toHaveText("0 customers");
