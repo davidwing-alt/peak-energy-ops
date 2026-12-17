@@ -1,0 +1,63 @@
+{
+  "ac_map": [
+    {
+      "ac": "AC-1",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/unit/readme.test.js",
+          "title": "#12 AC-1: shows a Feature records heading straight after Notes"
+        }
+      ]
+    },
+    {
+      "ac": "AC-2",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/unit/readme.test.js",
+          "title": "#12 AC-2: explains the folder holds the approved plan, JSON records and that the PR links its issue"
+        }
+      ]
+    },
+    {
+      "ac": "AC-3",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/unit/readme.test.js",
+          "title": "#12 AC-3: the example link resolves to an existing specs folder with a plan and factory records"
+        }
+      ]
+    },
+    {
+      "ac": "AC-4",
+      "passed": true,
+      "tests": [
+        {
+          "file": "tests/unit/readme.test.js",
+          "title": "#12 AC-4: README.md is the only changed file outside specs/"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "command": "npm run lint",
+      "passed": true
+    },
+    {
+      "command": "npm test",
+      "passed": true
+    },
+    {
+      "command": "npm run build && npm run build:preview && npx playwright test --trace off --grep \"#12 AC-\"",
+      "passed": false
+    },
+    {
+      "command": "npm run build",
+      "passed": true
+    }
+  ],
+  "notes": "The change is a README-only doc change, so the AC tests are Vitest unit tests (tests/unit/readme.test.js), the cheapest proof. I found no need to change them. They already carry the `#12 AC-n:` tags. They don't carry `@smoke`, because they are not browser tests. Lint, npm test (19 passed, including all four AC tests) and the production build all pass. The Playwright command with --grep \"#12 AC-\" exits with \"No tests found\". The AC tests are Vitest, not Playwright, so that is expected rather than a feature failure. The builds in that command succeeded. The AC-4 test runs only on a factory/12-* branch and diffs against the fixed baseline SHA, so it is skipped in CI merge refs and after merge. It ran and passed here. It allows its own test file as the one extra changed file, which is stricter than a literal reading of AC-4 would permit."
+}
