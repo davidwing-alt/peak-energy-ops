@@ -3,14 +3,14 @@ title: 'Explain where factory feature records live in the README'
 type: chore
 ticket: '12'
 created: '2026-12-17'
-status: ready-for-dev
+status: built
 baseline_revision: '707235e04acdaff5c718afa01d806b23f8b14dd9'
 route: full
 route_source: pinned
 risk: low
-review: ''
-review_source: ''
-lenses_ran: []
+review: quick
+review_source: pinned
+lenses_ran: [quick]
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -53,7 +53,7 @@ deferred: []
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `README.md` -- add a "## Feature records" section after "## Notes": each factory-built feature leaves its approved plan and JSON records in `specs/<issue>-<slug>/`; the PR links back to its issue; a relative link to `specs/10-customers-search-result-count/` as an example -- answers the reader's question without touching code
+- [x] `README.md` -- add a "## Feature records" section after "## Notes": each factory-built feature leaves its approved plan and JSON records in `specs/<issue>-<slug>/`; the PR links back to its issue; a relative link to `specs/10-customers-search-result-count/` as an example -- answers the reader's question without touching code
 
 **Acceptance Criteria:**
 - AC-1: WHEN a reader opens `README.md`, the system shall show a "## Feature records" heading placed after the "## Notes" section.
@@ -63,9 +63,22 @@ deferred: []
 
 ## Implementation Notes
 
+- `README.md`: added "## Feature records" (five bullets) after "## Notes"; links to `specs/10-customers-search-result-count/`.
+- `tests/unit/readme.test.js` (new): acceptance tests `#12 AC-1` to `#12 AC-4`, covering matrix rows IO-1 (AC-1/AC-2), IO-2 (AC-3) and IO-3 (AC-2's "such as" / "Not every folder" checks). Added under the factory's rule that AC tests live in the repo's test paths.
+- The AC-4 test runs only on a `factory/12-*` branch, since once merged later features change other files; it passed locally.
+
 ## Plan Change Log
 
 ## Review Triage Log
+
+### 2026-12-17 — Review pass
+- verdicts: 5 findings — high 0, medium 0, low 3, false 2, maybe-false 0
+- findings:
+  - `[false]` `[reject]` New test file breaks AC-4 / "Never" boundary — the factory run rules explicitly allow tests under the repo's test paths and require `#12 AC-n` tests; the shipped app/docs change is `README.md` only.
+  - `[low]` `[patch]` AC-4 test excluded all of `tests/`, weaker than AC-4 — now excludes only `tests/unit/readme.test.js` itself.
+  - `[low]` `[reject]` AC-4 test skipped outside a `factory/12-*` branch (e.g. CI merge refs) — inherent to a one-off diff check; making it run everywhere would need fetch/ref handling for little value. It ran and passed on this branch.
+  - `[low]` `[patch]` `section()` fell back to the whole README when the heading was missing — added `expect(start).toBeGreaterThan(-1)`.
+  - `[false]` `[reject]` `factory/triage.json` summary names a different example folder — a factory record written before planning, not code; the approved plan settled the link target and the README follows it.
 
 ## Verification
 
@@ -76,3 +89,14 @@ deferred: []
 **Manual checks (if no CLI):**
 - Open `README.md`: "## Feature records" comes after "## Notes", reads in UK English, and the example link points to a folder that exists.
 - Run `git diff --stat` against the baseline: only `README.md` and files under `specs/` appear.
+
+## Auto Run Result
+
+Status: built
+
+- Summary: added a "## Feature records" section to `README.md` after "## Notes", explaining `specs/<issue>-<slug>/` (approved plan `plan-<slug>.md`, JSON records under `factory/` "such as" triage/build/quality, not every folder holds every record), that the PR links back to its issue, and linking to `specs/10-customers-search-result-count/`.
+- Files changed: `README.md` (new section); `tests/unit/readme.test.js` (new, `#12 AC-1`–`AC-4` tests); this plan.
+- Review (quick): 5 findings — 2 low patched (test tightening), 1 low rejected (AC-4 test is branch-gated), 2 false rejected (test file allowed by factory rules; stale triage.json note).
+- Follow-up review recommended: false (patched: high 0, medium 0, low 2).
+- Verification: `npm run lint` passed; `npm run build` passed and wrote `dist/index.html`; `npx vitest run` passed (19 tests, incl. 4 new); `git diff` vs baseline shows only `README.md`, `specs/` and the new test file.
+- Residual risks: the AC-4 test is skipped outside a `factory/12-*` branch.
