@@ -1,0 +1,11 @@
+{
+  "issue": 12,
+  "url": "https://github.com/davidwing-alt/peak-energy-ops/issues/12",
+  "author": "davidwing-alt",
+  "title": "Explain where factory feature records live in the README",
+  "what": "Add a short \"Feature records\" section to README.md, after \"Notes\": each feature built by the software factory leaves its approved plan and the factory's JSON records in specs/<issue>-<slug>/, and the PR links back to its issue. README.md only; no code changes.",
+  "why": "Someone reading the repo can't tell what the specs/ folders are or where a change's plan came from.",
+  "acceptance": "README.md has a \"Feature records\" section after \"Notes\".\nIt explains what is in specs/<issue>-<slug>/ and links to one real example folder.\nNo other file changes apart from the factory's own records under specs/.",
+  "priority": "Low",
+  "clarifications": []
+}
