@@ -53,8 +53,9 @@ describe("README feature records", () => {
       ...git(["diff", "--name-only", base]).split("\n"),
       ...git(["ls-files", "--others", "--exclude-standard", "--", "README.md", "specs", "src", "tests", "scripts"]).split("\n"),
     ].filter(Boolean);
-    // This acceptance test itself is the one file the factory adds beside README.md.
-    const outside = changed.filter(f => !f.startsWith("specs/") && f !== "tests/unit/readme.test.js");
+    // The acceptance tests themselves are the only files the factory adds beside README.md.
+    const tests = ["tests/unit/readme.test.js", "tests/smoke/readme.spec.js"];
+    const outside = changed.filter(f => !f.startsWith("specs/") && !tests.includes(f));
     expect(outside).toEqual(["README.md"]);
   });
 });

@@ -66,6 +66,7 @@ deferred: []
 - `README.md`: added "## Feature records" (five bullets) after "## Notes"; links to `specs/10-customers-search-result-count/`.
 - `tests/unit/readme.test.js` (new): acceptance tests `#12 AC-1` to `#12 AC-4`, covering matrix rows IO-1 (AC-1/AC-2), IO-2 (AC-3) and IO-3 (AC-2's "such as" / "Not every folder" checks). Added under the factory's rule that AC tests live in the repo's test paths.
 - The AC-4 test runs only on a `factory/12-*` branch, since once merged later features change other files; it passed locally.
+- 2026-12-17 (fix pass): the e2e gate (`playwright --grep "#12 AC-"`) found no tests. Added `tests/smoke/readme.spec.js` with Playwright `#12 AC-1`–`AC-3` README checks (no page opened); the AC-4 unit test now also allows that file.
 
 ## Plan Change Log
 
