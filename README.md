@@ -30,9 +30,14 @@ If Playwright has no browser on your machine, run `npx playwright install chromi
 
 ## Publish
 
-The production build, `dist/index.html`, is the artifact page. CI uploads it on every run as
-`peak-energy-ops-build-<sha>`. After a merge to `main`, republish it to the existing artifact URL from a
-Claude session (Artifact tool, publish with that URL). This step is manual for now.
+The production build, `dist/index.html`, is the page. CI uploads it on every run as
+`peak-energy-ops-build-<sha>`.
+
+- **GitHub Pages (automatic):** after every green CI run on `main`, the `pages` workflow builds the same commit
+  and deploys it to https://davidwing-alt.github.io/peak-energy-ops/. There is no claude.ai runtime there, so
+  chat uses the canned answers ("AI simulated"). Run the workflow by hand from the Actions tab to redeploy.
+- **claude.ai artifact (manual):** the version with live Claude chat. Republish `dist/index.html` to the
+  existing artifact URL from a Claude session (Artifact tool, publish with that URL).
 
 ## Notes
 
